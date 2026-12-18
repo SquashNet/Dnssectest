@@ -1,0 +1,6 @@
+{
+  "domain": "dnsseclab2026.com",
+  "ns_ip": "134.209.70.200",
+  "ns_ip2": "",
+  "ns_names": ["ns1", "ns2"]
+}

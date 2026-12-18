@@ -1,0 +1,19 @@
+case,zone,how it is built,column,outcome V1,RFC expects,RFC score,slides expect,slides score
+L15,dgkeys.dnsseclab2026.com.,DS alg 13 and alg 8; zone has the alg 8 key only,bind,SECURE,SECURE,PASS,SERVFAIL,FAIL
+L15,dgkeys.dnsseclab2026.com.,DS alg 13 and alg 8; zone has the alg 8 key only,unbound,SECURE,SECURE,PASS,SERVFAIL,FAIL
+L15,dgkeys.dnsseclab2026.com.,DS alg 13 and alg 8; zone has the alg 8 key only,unbound-hard,SERVFAIL,SECURE,FAIL,SERVFAIL,PASS
+L15,dgkeys.dnsseclab2026.com.,DS alg 13 and alg 8; zone has the alg 8 key only,knot,SECURE,SECURE,PASS,SERVFAIL,FAIL
+L15,dgkeys.dnsseclab2026.com.,DS alg 13 and alg 8; zone has the alg 8 key only,pdns,SECURE,SECURE,PASS,SERVFAIL,FAIL
+L15,dgkeys.dnsseclab2026.com.,DS alg 13 and alg 8; zone has the alg 8 key only,dnsmasq,SECURE,SECURE,PASS,SERVFAIL,FAIL
+L16,dgsigs.dnsseclab2026.com.,"KSK and ZSK for alg 8 and 13; alg 13 RRSIG over DNSKEY made by the ZSK, not the KSK",bind,SECURE,SECURE,PASS,SERVFAIL,FAIL
+L16,dgsigs.dnsseclab2026.com.,"KSK and ZSK for alg 8 and 13; alg 13 RRSIG over DNSKEY made by the ZSK, not the KSK",unbound,SECURE,SECURE,PASS,SERVFAIL,FAIL
+L16,dgsigs.dnsseclab2026.com.,"KSK and ZSK for alg 8 and 13; alg 13 RRSIG over DNSKEY made by the ZSK, not the KSK",unbound-hard,SERVFAIL,SECURE,FAIL,SERVFAIL,PASS
+L16,dgsigs.dnsseclab2026.com.,"KSK and ZSK for alg 8 and 13; alg 13 RRSIG over DNSKEY made by the ZSK, not the KSK",knot,SECURE,SECURE,PASS,SERVFAIL,FAIL
+L16,dgsigs.dnsseclab2026.com.,"KSK and ZSK for alg 8 and 13; alg 13 RRSIG over DNSKEY made by the ZSK, not the KSK",pdns,SECURE,SECURE,PASS,SERVFAIL,FAIL
+L16,dgsigs.dnsseclab2026.com.,"KSK and ZSK for alg 8 and 13; alg 13 RRSIG over DNSKEY made by the ZSK, not the KSK",dnsmasq,SECURE,SECURE,PASS,SERVFAIL,FAIL
+L17,dginsecure.dnsseclab2026.com.,KSK and ZSK for alg 8 and 13; www A signed by the alg 8 ZSK only,bind,SECURE,SECURE,PASS,SERVFAIL,FAIL
+L17,dginsecure.dnsseclab2026.com.,KSK and ZSK for alg 8 and 13; www A signed by the alg 8 ZSK only,unbound,SECURE,SECURE,PASS,SERVFAIL,FAIL
+L17,dginsecure.dnsseclab2026.com.,KSK and ZSK for alg 8 and 13; www A signed by the alg 8 ZSK only,unbound-hard,SERVFAIL,SECURE,FAIL,SERVFAIL,PASS
+L17,dginsecure.dnsseclab2026.com.,KSK and ZSK for alg 8 and 13; www A signed by the alg 8 ZSK only,knot,SECURE,SECURE,PASS,SERVFAIL,FAIL
+L17,dginsecure.dnsseclab2026.com.,KSK and ZSK for alg 8 and 13; www A signed by the alg 8 ZSK only,pdns,SECURE,SECURE,PASS,SERVFAIL,FAIL
+L17,dginsecure.dnsseclab2026.com.,KSK and ZSK for alg 8 and 13; www A signed by the alg 8 ZSK only,dnsmasq,SECURE,SECURE,PASS,SERVFAIL,FAIL

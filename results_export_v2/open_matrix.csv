@@ -1,0 +1,36 @@
+id,name,covers,variant,required V1,Google 8.8.8.8,Cloudflare 1.1.1.1,Quad9 9.9.9.9,OpenDNS 208.67.222.222,AdGuard 94.140.14.14,Yandex 77.88.8.8,sampled SECURE,sampled INSECURE,sampled SERVFAIL,sampled OTHER,sampled NO_REPLY,sampled PASS,sampled ALLOWED,sampled FAIL
+L1,www.ok.dnsseclab2026.com.,"correct, DS at parent",V1,SECURE,SECURE,SECURE,SECURE,SECURE,SECURE,SECURE,128,137,2,0,2,128,0,141
+L2,www.okrsa.dnsseclab2026.com.,"correct, RSASHA256 2048",V1,SECURE,SECURE,SECURE,SECURE,SECURE,SECURE,SECURE,129,137,1,0,2,129,0,140
+L3,www.plain.dnsseclab2026.com.,"unsigned, parent NSEC proves no DS",V1,INSECURE,INSECURE,INSECURE,INSECURE,INSECURE,INSECURE,INSECURE,0,265,0,0,4,263,0,6
+L4,www.badsig.dnsseclab2026.com.,one byte of the www A RRSIG flipped,V1,SERVFAIL,SERVFAIL ede6,SERVFAIL ede6,SERVFAIL ede6,SERVFAIL ede6,SERVFAIL ede6,INSECURE FAIL,0,101,157,0,11,157,0,112
+L5,www.nosig.dnsseclab2026.com.,www A has no RRSIG,V1,SERVFAIL,SERVFAIL ede10,SERVFAIL ede10,SERVFAIL ede10,SERVFAIL,SERVFAIL ede10,NO REPLY FAIL,0,98,156,0,15,156,0,113
+L6,www.expired.dnsseclab2026.com.,www A RRSIG expired one day ago,V1,SERVFAIL,SERVFAIL ede7,SERVFAIL ede7,SERVFAIL ede7,SERVFAIL ede7,SERVFAIL ede7,INSECURE FAIL,0,101,160,1,7,160,0,109
+L7,www.future.dnsseclab2026.com.,www A RRSIG valid from 7 days ahead,V1,SERVFAIL,SERVFAIL ede8,SERVFAIL ede8,SERVFAIL ede8,SERVFAIL ede8,SERVFAIL ede8,INSECURE FAIL,0,102,158,0,9,158,0,111
+L8,www.dsbad.dnsseclab2026.com.,parent DS is the hash of another key,V1,SERVFAIL,SERVFAIL ede9,SERVFAIL ede9,SERVFAIL ede9,SERVFAIL ede6,SERVFAIL ede6,INSECURE FAIL,0,101,161,0,7,161,0,108
+L9,www.nokey.dnsseclab2026.com.,"DS at parent, RRSIGs, no DNSKEY",V1,SERVFAIL,SERVFAIL ede9,SERVFAIL ede9,SERVFAIL ede9,SERVFAIL ede6,SERVFAIL ede9,INSECURE FAIL,0,102,158,0,9,158,0,111
+L10,www.stripped.dnsseclab2026.com.,"DS at parent, zone has no DNSSEC records",V1,SERVFAIL,SERVFAIL ede10,SERVFAIL ede9,SERVFAIL ede10,SERVFAIL ede6,SERVFAIL ede9,NO REPLY FAIL,0,97,156,0,16,156,0,113
+L11,www.c.strip.dnsseclab2026.com.,"child signed, no DS, parent zone strip has no NSEC",V1,SERVFAIL,SERVFAIL ede12,SERVFAIL ede12,SERVFAIL ede12,SERVFAIL ede6,SERVFAIL ede12,INSECURE FAIL,0,100,156,0,13,156,0,113
+L12,www.rsasha1.dnsseclab2026.com.,RSASHA1 2048 only,V1,SECURE/INSECURE,SECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),125,138,2,0,4,0,259,10
+L13,www.alg100.dnsseclab2026.com.,"DS, DNSKEY, RRSIG all algorithm 100",V1,INSECURE,INSECURE,INSECURE ede1,INSECURE,INSECURE,INSECURE,INSECURE,0,264,1,1,3,262,0,7
+L14,www.digest100.dnsseclab2026.com.,DS digest type 100,V1,INSECURE,INSECURE,INSECURE ede2,INSECURE,INSECURE,INSECURE,INSECURE,0,253,10,1,5,251,0,18
+L15,www.dgkeys.dnsseclab2026.com.,DS alg 13 and alg 8; zone has the alg 8 key only,V1,SECURE/SERVFAIL,SECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),128,133,1,3,4,0,129,140
+L16,www.dgsigs.dnsseclab2026.com.,"KSK and ZSK for alg 8 and 13; alg 13 RRSIG over DNSKEY made by the ZSK, not the KSK",V1,SECURE/SERVFAIL,SECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),128,132,1,2,6,0,129,140
+L17,www.dginsecure.dnsseclab2026.com.,KSK and ZSK for alg 8 and 13; www A signed by the alg 8 ZSK only,V1,SECURE/SERVFAIL,SECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),129,135,1,0,4,0,130,139
+L18,nx.nsec.dnsseclab2026.com.,NXDOMAIN with valid NSEC proof,V1,SECURE,SECURE,SECURE,SECURE ede29,SECURE,SECURE,SECURE,128,138,1,0,2,128,0,141
+L19,nx.strip.dnsseclab2026.com.,NXDOMAIN with no NSEC proof,V1,SERVFAIL,SERVFAIL ede12,SERVFAIL ede6,SERVFAIL ede12,SERVFAIL ede12,SERVFAIL ede12,INSECURE FAIL,0,101,158,0,10,158,0,111
+L20,nx.n3i0.dnsseclab2026.com.,"NSEC3 NXDOMAIN, 0 iterations",V1,SECURE,SECURE,SECURE,SECURE,SECURE,SECURE,SECURE,128,135,0,2,4,128,0,141
+L21,nx.n3i50.dnsseclab2026.com.,"NSEC3 NXDOMAIN, 50 iterations",V1,SECURE/INSECURE/SERVFAIL,SECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),128,133,1,2,5,0,262,7
+L22,nx.n3i51.dnsseclab2026.com.,"NSEC3 NXDOMAIN, 51 iterations",V1,SECURE/INSECURE/SERVFAIL,SECURE (allowed),SECURE (allowed),INSECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),118,142,2,2,5,0,262,7
+L23,nx.n3i150.dnsseclab2026.com.,"NSEC3 NXDOMAIN, 150 iterations",V1,SECURE/INSECURE/SERVFAIL,INSECURE ede5 (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),SECURE (allowed),110,155,1,0,3,0,266,3
+L24,nx.n3i151.dnsseclab2026.com.,"NSEC3 NXDOMAIN, 151 iterations",V1,SECURE/INSECURE/SERVFAIL,INSECURE ede5 (allowed),"SERVFAIL ede6,27 (allowed)",INSECURE (allowed),SERVFAIL ede27 (allowed),INSECURE (allowed),INSECURE (allowed),4,201,58,0,6,0,262,7
+L25,nx.n3i500.dnsseclab2026.com.,"NSEC3 NXDOMAIN, 500 iterations",V1,SECURE/INSECURE/SERVFAIL,INSECURE ede5 (allowed),"SERVFAIL ede6,27 (allowed)",INSECURE (allowed),SERVFAIL ede27 (allowed),INSECURE (allowed),INSECURE (allowed),3,202,58,0,6,0,263,6
+L4,www.badsig.dnsseclab2026.com.,one byte of the www A RRSIG flipped,V2,SERVFAIL,INSECURE,INSECURE ede6,INSECURE ede6,INSECURE,INSECURE ede6,INSECURE,0,236,22,2,9,233,0,36
+L5,www.nosig.dnsseclab2026.com.,www A has no RRSIG,V2,SERVFAIL,INSECURE,INSECURE ede10,INSECURE ede10,INSECURE,INSECURE ede10,NO REPLY FAIL,0,235,18,1,15,233,0,36
+L6,www.expired.dnsseclab2026.com.,www A RRSIG expired one day ago,V2,SERVFAIL,INSECURE,INSECURE ede7,INSECURE ede7,INSECURE,INSECURE ede7,INSECURE,0,239,19,1,10,237,0,32
+L7,www.future.dnsseclab2026.com.,www A RRSIG valid from 7 days ahead,V2,SERVFAIL,INSECURE,INSECURE ede8,INSECURE ede8,INSECURE,INSECURE ede8,INSECURE,0,238,20,1,10,236,0,33
+L8,www.dsbad.dnsseclab2026.com.,parent DS is the hash of another key,V2,SERVFAIL,INSECURE,INSECURE ede9,INSECURE ede9,INSECURE,INSECURE ede6,INSECURE,0,240,20,1,8,238,0,31
+L9,www.nokey.dnsseclab2026.com.,"DS at parent, RRSIGs, no DNSKEY",V2,SERVFAIL,INSECURE,INSECURE ede9,INSECURE ede9,INSECURE,INSECURE ede9,INSECURE,0,237,21,1,10,234,0,35
+L10,www.stripped.dnsseclab2026.com.,"DS at parent, zone has no DNSSEC records",V2,SERVFAIL,INSECURE,INSECURE ede9,INSECURE ede9,INSECURE,INSECURE ede9,NO REPLY FAIL,0,231,21,2,15,229,0,40
+L11,www.c.strip.dnsseclab2026.com.,"child signed, no DS, parent zone strip has no NSEC",V2,SERVFAIL,INSECURE,INSECURE ede12,INSECURE ede12,INSECURE,INSECURE ede12,NO REPLY FAIL,0,235,19,3,12,233,0,36
+L19,nx.strip.dnsseclab2026.com.,NXDOMAIN with no NSEC proof,V2,SERVFAIL,INSECURE,INSECURE,INSECURE ede12,INSECURE,INSECURE ede12,INSECURE,0,238,20,2,9,238,0,31
+L1,www.ok.dnsseclab2026.com.,"correct, DS at parent",V3,SECURE,INSECURE,INSECURE,INSECURE,INSECURE,INSECURE,INSECURE,0,262,0,0,7,260,0,9

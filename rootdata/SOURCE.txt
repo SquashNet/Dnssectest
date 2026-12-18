@@ -1,0 +1,4 @@
+root.hints, root.ds and root.key are copied unchanged from the Debian 13 package
+dns-root-data 2025080400~deb13u1 (image dt-bind), taken on 16 December 2026.
+Checked on 17 December 2026: root.ds matches IANA's root-anchors.xml (keys 20326
+and 38696), and the live root DNSKEY set is signed by key 38696.

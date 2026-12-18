@@ -1,0 +1,19 @@
+# Versions, recorded 2026-12-18T01:37Z on the Pi
+image dt-tools sha256:82bb579749082868640091678d91121b52de4d3a3da7314e869384e48dd75a0a
+  bind9-dnsutils	1:9.20.30-1~deb13u1
+  python3	3.13.5-1
+  python3-cryptography	43.0.0-3+deb13u1
+  python3-dnspython	2.7.0-1+deb13u1
+image dt-bind sha256:fe56abdb188184cf1dab5143a18fa88db0a5e0efefeef68b413304601d6836a0
+  bind9	1:9.20.30-1~deb13u1
+image dt-unbound sha256:a7638f0c300d68af5e664e4528fc5db206d9380277a3b721381c08b0764ca39b
+  unbound	1.26.2-0+deb13u1
+image dt-knot sha256:9c1d5df6da35118ab9414a1d1f9b53cb434aae143f5e932e40d6111be9616e43
+  knot-resolver	5.7.5-1
+image dt-pdns sha256:eefdec6d3e47b6224980dcac0523554f20b28731cc703ba0c7575db2601a53c7
+  pdns-recursor	5.4.9-1~deb13u1
+image dt-dnsmasq sha256:bfda6e6a06844527f7a4d8c5beb3c201e63823ee0ecc96fdf159533e6f81a81b
+  dnsmasq-base	2.91-1+deb13u2
+name server VM dnsvm: Debian 13.8, python3-dnspython 2.7.0-1+deb13u1, served by dnssectest/authsrv.py
+root trust anchors (rootdata/root.ds, match IANA root-anchors.xml on 17 Dec): 20326 38696
+root DNSKEY RRset signed by KSK 38696 (checked 17 Dec)
